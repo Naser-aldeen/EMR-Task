@@ -1,0 +1,52 @@
+table KMBA_Report
+	lineageTag: e30a345b-3d6f-5a86-8c71-281fca192b52
+
+	measure 'Report Period' = SELECTEDVALUE(KMBA_Report[PeriodLabel])
+		lineageTag: 8ec5be4c-f6b0-59bc-84a7-604e8f60d9db
+
+	column ReportTitle
+		dataType: string
+		lineageTag: 8066ba8e-b19c-5871-9065-ff4e326db335
+		summarizeBy: none
+		sourceColumn: ReportTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamName
+		dataType: string
+		lineageTag: ca84f358-608c-56f1-bb27-82be53272fc5
+		summarizeBy: none
+		sourceColumn: TeamName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodLabel
+		dataType: string
+		lineageTag: feeb48cd-6fe1-54b0-80c4-d69ab445b2af
+		summarizeBy: none
+		sourceColumn: PeriodLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organisation
+		dataType: string
+		lineageTag: e190d668-e68b-5e06-911d-1b28f7f1dcf2
+		summarizeBy: none
+		sourceColumn: Organisation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KMBA_Report = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [ReportTitle = text, TeamName = text, PeriodLabel = text, Organisation = text], {
+				        {"Executive MONTHLY Report", "KMBA Team", "Nov 2026", "JOPACC · Innovating Digital Financial Solutions"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

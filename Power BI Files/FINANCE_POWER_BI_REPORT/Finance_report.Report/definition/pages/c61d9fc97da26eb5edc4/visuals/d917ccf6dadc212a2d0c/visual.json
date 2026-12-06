@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d917ccf6dadc212a2d0c",
+  "position": {
+    "x": 138.34061135371181,
+    "y": 494.97192763568313,
+    "z": 60000,
+    "height": 360.22457891453524,
+    "width": 658.46537741734255,
+    "tabOrder": 60000
+  },
+  "visual": {
+    "visualType": "sankey_diagram_visiochart_8c1a6a012eec472d899f79bf867da012",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFlowGroup"
+                    }
+                  },
+                  "Property": "FlowGroup"
+                }
+              },
+              "queryRef": "DimFlowGroup.FlowGroup",
+              "nativeQueryRef": "FlowGroup"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSource"
+                    }
+                  },
+                  "Property": "Source"
+                }
+              },
+              "queryRef": "DimSource.Source",
+              "nativeQueryRef": "Source"
+            }
+          ]
+        },
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Flow Revenue"
+                }
+              },
+              "queryRef": "_Measures.Flow Revenue",
+              "nativeQueryRef": "Flow Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "levelLabels": [
+        {
+          "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

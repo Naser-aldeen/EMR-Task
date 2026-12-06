@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 302
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1432.0561299706383,
+            "y": 339.81217929759356
+          },
+          "nodeIndex": "cliq DimFees",
+          "nodeLineageTag": "b9417ca2-1dac-4ffe-a0fe-5a055d586c75",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 912.90670280081952,
+            "y": -50
+          },
+          "nodeIndex": "cliq DimParticipants",
+          "nodeLineageTag": "7c418619-d282-4a35-853f-87a262f2ee81",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.2035362689337,
+            "y": 203.00997633336988
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "8c18f823-498b-4fcf-97ef-0cedff4dbd61",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1198.0561299706383,
+            "y": 202.29668806782888
+          },
+          "nodeIndex": "DimDirection",
+          "nodeLineageTag": "a8e2c9cd-24f7-441b-aa6c-6a4d679978fa",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 294.94010900098078
+          },
+          "nodeIndex": "eccu DimBanks",
+          "nodeLineageTag": "84ca7ef8-b9c9-4cf9-9133-0812d7d64fad",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.79893669652188,
+            "y": 605.62435859518723
+          },
+          "nodeIndex": "eccu DimLookup",
+          "nodeLineageTag": "52e7c3ba-8fc6-4e81-a16a-31c7d3e8822f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.07652551206604,
+            "y": 330.54243280280821
+          },
+          "nodeIndex": "eccu FactTable",
+          "nodeLineageTag": "c96d40ed-99de-46ba-a2b2-6d06543de94d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.99123288106625,
+            "y": 222.87199067123527
+          },
+          "nodeIndex": "FactTransactions",
+          "nodeLineageTag": "65927b20-6066-41bf-9ed0-e26c34dc42d9",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1138.5276903155416,
+            "y": 571.67088192957215
+          },
+          "nodeIndex": "TransactionType",
+          "nodeLineageTag": "dc41937c-0948-4e46-aa45-b0deed2d931a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

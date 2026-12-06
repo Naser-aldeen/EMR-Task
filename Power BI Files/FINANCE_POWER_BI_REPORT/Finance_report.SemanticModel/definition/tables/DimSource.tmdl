@@ -1,0 +1,62 @@
+table DimSource
+	lineageTag: 2a79f6d7-5cb7-566d-8012-8f6f397d841f
+
+	column SourceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 82ebd60d-1446-5700-9a87-90c3fea9d2bc
+		summarizeBy: none
+		sourceColumn: SourceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 383363b2-8ea4-58fa-9f2d-f8b1da24cfee
+		summarizeBy: none
+		sourceColumn: Source
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stream
+		dataType: string
+		lineageTag: 3480464f-5410-5dc8-b6b1-f9c8379e56a7
+		summarizeBy: none
+		sourceColumn: Stream
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4694f9d8-4c60-57e2-8bc3-0c2d994740e1
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSource = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [SourceID = Int64.Type, Source = text, Stream = text, SortOrder = Int64.Type],
+				        {
+				            {1, "CliQ B2B/B2P fee", "CliQ", 1},
+				            {2, "Cheque fee", "ECCU", 2},
+				            {3, "Auto accept", "ECCU", 3},
+				            {4, "System subscription", "ECCU", 4},
+				            {5, "Session extension", "ECCU", 5},
+				            {6, "Debit cap", "ECCU", 6}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

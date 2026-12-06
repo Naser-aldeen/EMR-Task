@@ -1,0 +1,41 @@
+table 'eccu DimLookup'
+	lineageTag: 52e7c3ba-8fc6-4e81-a16a-31c7d3e8822f
+
+	column LookupName
+		dataType: string
+		lineageTag: 5779ceee-cf2d-48dc-8f6f-428bb7f4e786
+		summarizeBy: none
+		sourceColumn: LookupName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4152978c-9346-4999-b2c6-a9cea6f741c6
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 72bbf4f7-d71c-4e45-8338-a368aabad631
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'eccu DimLookup' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\MSSQLSERVER01", "ERM Data"),
+				    eccu_DimLookup = Source{[Schema="eccu",Item="DimLookup"]}[Data]
+				in
+				    eccu_DimLookup
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

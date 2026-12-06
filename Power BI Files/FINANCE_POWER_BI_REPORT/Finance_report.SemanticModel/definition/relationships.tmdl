@@ -1,0 +1,62 @@
+relationship 13c32452-814d-5d5f-b78d-65fe6ba72e48
+	fromColumn: FactRevenue.ParticipantID
+	toColumn: DimParticipant.ParticipantID
+
+relationship e4e01690-b359-5599-8ee1-649f4fc9e654
+	fromColumn: FactRevenuePM.ParticipantID
+	toColumn: DimParticipant.ParticipantID
+
+relationship 0e9fa040-bd3c-5d2e-bb44-3f63141aced9
+	fromColumn: FactSourceRevenue.SourceID
+	toColumn: DimSource.SourceID
+
+relationship b3dd4451-75e3-50ea-ac75-e160d4da9f6c
+	fromColumn: FactFlow.SourceID
+	toColumn: DimSource.SourceID
+
+relationship 2fb522df-8590-5fda-b272-b5607e14aa65
+	fromColumn: FactFlow.FlowGroupID
+	toColumn: DimFlowGroup.FlowGroupID
+
+relationship 80f612d2-f51d-412f-bcba-39e9fa23c73e
+	fromColumn: FactTransactions.TransactionTypeID
+	toColumn: TransactionType.TransactionTypeID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 39f03210-c81f-47a7-8e24-778b45c485b3
+	fromColumn: FactTransactions.ParticipantID
+	toColumn: 'cliq DimParticipants'.ParticipantID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6e97eeec-eb17-4151-864a-fb3e6ab01508
+	fromColumn: FactTransactions.DateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 862b4258-bfbe-4149-9ff8-b6616986b428
+	fromColumn: FactTransactions.DirectionID
+	toColumn: DimDirection.DirectionID
+
+	annotation PBI_IsFromSource = FS
+
+relationship e03249a6-5904-4f1d-8e8f-2fb791b7766e
+	fromColumn: 'eccu FactTable'.DateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 11256a9f-735a-41bb-a226-5dd1c31e9eab
+	fromColumn: 'eccu FactTable'.BankID
+	toColumn: 'eccu DimBanks'.BankID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8ff08a7f-5152-453e-a572-2a22318f372e
+	fromColumn: 'eccu FactTable'.IDLookup
+	toColumn: 'eccu DimLookup'.ID
+
+	annotation PBI_IsFromSource = FS
+

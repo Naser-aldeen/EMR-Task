@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "KMBA_Monthly30161498684599286.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "KMBA_background_with_logo4800088168414969.png",
+          "path": "KMBA_background_with_logo4800088168414969.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_flow_arrow.png",
+          "path": "kmba_flow_arrow.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_atv.png",
+          "path": "kmba_icon_atv.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_cheque.png",
+          "path": "kmba_icon_cheque.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_returned.png",
+          "path": "kmba_icon_returned.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_txn.png",
+          "path": "kmba_icon_txn.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_users.png",
+          "path": "kmba_icon_users.png",
+          "type": "Image"
+        },
+        {
+          "name": "kmba_icon_value.png",
+          "path": "kmba_icon_value.png",
+          "type": "Image"
+        },
+        {
+          "name": "KMBA_Monthly30161498684599286.json",
+          "path": "KMBA_Monthly30161498684599286.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

@@ -1,0 +1,53 @@
+table FactSourceRevenue
+	lineageTag: 3c06ae06-6761-5118-a8b6-f5aecf9ecf52
+
+	column SourceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bc0a452-a4f5-5fec-89b1-b1cb00ad7a30
+		summarizeBy: none
+		sourceColumn: SourceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 551b67c6-9f3a-5e9f-bac0-6eaa67d737fe
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountPM
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e76e93b-db29-5c6d-a51b-e028409d2a55
+		summarizeBy: sum
+		sourceColumn: AmountPM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSourceRevenue = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [SourceID = Int64.Type, Amount = Int64.Type, AmountPM = Int64.Type],
+				        {
+				            {1, 66801, 64779},
+				            {2, 59120, 57929},
+				            {3, 47620, 46514},
+				            {4, 30010, 30010},
+				            {5, 2190, 1990},
+				            {6, 1385, 2135}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

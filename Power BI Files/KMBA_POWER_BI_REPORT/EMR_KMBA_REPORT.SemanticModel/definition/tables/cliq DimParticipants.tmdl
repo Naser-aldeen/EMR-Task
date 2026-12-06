@@ -1,0 +1,59 @@
+table 'cliq DimParticipants'
+	lineageTag: 7c418619-d282-4a35-853f-87a262f2ee81
+
+	column ParticipantID
+		dataType: int64
+		formatString: 0
+		lineageTag: aa63065f-43bf-499f-a3df-5f88e862599e
+		summarizeBy: none
+		sourceColumn: ParticipantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParticipantBICCode
+		dataType: string
+		lineageTag: a227e531-6469-4ce9-b963-e9297662b091
+		summarizeBy: none
+		sourceColumn: ParticipantBICCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 7afbc710-2c9f-48ed-9ee7-a2ae853de381
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParticipantTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: bec284a9-6337-4db3-9b5c-a81dde433204
+		summarizeBy: none
+		sourceColumn: ParticipantTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParticipantType
+		dataType: string
+		lineageTag: c5febc3b-166c-4130-9464-47f2ec824ed1
+		summarizeBy: none
+		sourceColumn: ParticipantType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'cliq DimParticipants' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost\MSSQLSERVER01"),
+				    #"ERM Data" = Source{[Name="ERM Data"]}[Data],
+				    cliq_DimParticipants = #"ERM Data"{[Schema="cliq",Item="DimParticipants"]}[Data]
+				in
+				    cliq_DimParticipants
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

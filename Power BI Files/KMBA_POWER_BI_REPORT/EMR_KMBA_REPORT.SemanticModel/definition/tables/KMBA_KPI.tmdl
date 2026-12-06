@@ -1,0 +1,174 @@
+table KMBA_KPI
+	lineageTag: 45f231b1-86b3-5621-824e-68e3aa97096f
+
+	measure 'KPI Value' = VAR _v = SELECTEDVALUE(KMBA_KPI[Value]) VAR _s = SELECTEDVALUE(KMBA_KPI[Scale], "") VAR _d = SWITCH(_s, "B", 1000000000, "M", 1000000, "K", 1000, 1) VAR _f = SELECTEDVALUE(KMBA_KPI[ValueFormat], "0.00") VAR _u = SELECTEDVALUE(KMBA_KPI[Unit], "") RETURN IF(ISBLANK(_v), BLANK(), FORMAT(_v / _d, _f, "en-US") & _s & IF(_u = "", "", " " & _u))
+		lineageTag: 75bec30e-374f-5175-ae55-b4f23dad266f
+
+	measure 'MoM Text' = VAR _x = SELECTEDVALUE(KMBA_KPI[MoM]) RETURN IF(ISBLANK(_x), "– MoM", IF(_x > 0, "▲ +", IF(_x < 0, "▼ −", "")) & FORMAT(ABS(_x), "0.00%", "en-US") & " MoM")
+		lineageTag: cacf8121-59e3-5565-a07a-4a2d2d716f2f
+
+	measure 'MoM Tone' = VAR _x = SELECTEDVALUE(KMBA_KPI[MoM]) VAR _lo = SELECTEDVALUE(KMBA_KPI[LowerIsBetter], 0) RETURN IF(ISBLANK(_x) || _x = 0, "neutral", IF((_x > 0) = (_lo = 0), "good", "bad"))
+		isHidden
+		lineageTag: d27b14d2-f244-5065-b5e9-70275a132858
+
+	measure 'MoM Font Color' = SWITCH([MoM Tone], "good", "#12873F", "bad", "#C62828", "#6B7287")
+		isHidden
+		lineageTag: 40f63788-0c9b-58ee-941a-cb06276ad4fd
+
+	measure 'MoM Bg Color' = SWITCH([MoM Tone], "good", "#E6F5EC", "bad", "#FCE9E9", "#EEF0F4")
+		isHidden
+		lineageTag: 13dce2fa-8fed-53b2-96ff-b1ce5794a17d
+
+	measure 'YoY Text' = VAR _x = SELECTEDVALUE(KMBA_KPI[YoY]) RETURN IF(ISBLANK(_x), "– YoY", IF(_x > 0, "▲ +", IF(_x < 0, "▼ −", "")) & FORMAT(ABS(_x), "0.00%", "en-US") & " YoY")
+		lineageTag: f38194f4-062c-576c-9df8-4d05d1754f34
+
+	measure 'YoY Tone' = VAR _x = SELECTEDVALUE(KMBA_KPI[YoY]) VAR _lo = SELECTEDVALUE(KMBA_KPI[LowerIsBetter], 0) RETURN IF(ISBLANK(_x) || _x = 0, "neutral", IF((_x > 0) = (_lo = 0), "good", "bad"))
+		isHidden
+		lineageTag: 6b17cc36-3c3f-5eae-b043-b3d8c211cb41
+
+	measure 'YoY Font Color' = SWITCH([YoY Tone], "good", "#12873F", "bad", "#C62828", "#6B7287")
+		isHidden
+		lineageTag: 30d7d385-10d5-5dfa-b753-1484dd4c1924
+
+	measure 'YoY Bg Color' = SWITCH([YoY Tone], "good", "#E6F5EC", "bad", "#FCE9E9", "#EEF0F4")
+		isHidden
+		lineageTag: 543290d1-786b-5ed7-ade0-2022d76046e5
+
+	measure 'Returned Cheques Count Share Text' = VAR _n = CALCULATE(MAX(KMBA_KPI[Value]), KMBA_KPI[KPIKey] = "ECCU-RET-N") VAR _t = CALCULATE(MAX(KMBA_KPI[Value]), KMBA_KPI[KPIKey] = "ECCU-CHQ-N") RETURN FORMAT(DIVIDE(_n, _t), "0.00%", "en-US") & " of total"
+		lineageTag: 9ef6a670-4633-5ed0-9c54-c69e2703f03f
+
+	measure 'Returned Cheques Value Share Text' = VAR _n = CALCULATE(MAX(KMBA_KPI[Value]), KMBA_KPI[KPIKey] = "ECCU-RET-V") VAR _t = CALCULATE(MAX(KMBA_KPI[Value]), KMBA_KPI[KPIKey] = "ECCU-CHQ-V") RETURN FORMAT(DIVIDE(_n, _t), "0.00%", "en-US") & " of total"
+		lineageTag: d2c0107f-a205-59b2-a611-e7986a3b9b19
+
+	column KPIKey
+		dataType: string
+		lineageTag: a51d71e5-26b4-5cf1-bce0-3c78304b5d40
+		summarizeBy: none
+		sourceColumn: KPIKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: a6263427-38a3-516d-b5d5-d90006760966
+		summarizeBy: none
+		sourceColumn: Service
+		sortByColumn: ServiceOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e60c64a6-bed4-5f62-895b-b5812a4de4d6
+		summarizeBy: none
+		sourceColumn: ServiceOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: b7cdb33e-b998-5a7a-a872-c083722763b4
+		summarizeBy: none
+		sourceColumn: Indicator
+		sortByColumn: IndicatorOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67cc6a25-e2ab-5ee2-8059-16af152c3b7e
+		summarizeBy: none
+		sourceColumn: IndicatorOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 64011e3d-e801-588a-b533-5766bec014e8
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scale
+		dataType: string
+		lineageTag: a53348f8-dc81-5f10-87ff-268e445032f8
+		summarizeBy: none
+		sourceColumn: Scale
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueFormat
+		dataType: string
+		lineageTag: 5466e025-c779-5bc2-a9bb-128e8e780de6
+		summarizeBy: none
+		sourceColumn: ValueFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 0a7f7224-5cbf-5843-a0be-a2e73716a774
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column MoM
+		dataType: double
+		lineageTag: 29d822d5-231c-5545-8fb2-d8852dcbdb9c
+		summarizeBy: none
+		sourceColumn: MoM
+
+		annotation SummarizationSetBy = Automatic
+
+	column YoY
+		dataType: double
+		lineageTag: c204a41b-dc17-5043-8eb1-880cb04541cd
+		summarizeBy: none
+		sourceColumn: YoY
+
+		annotation SummarizationSetBy = Automatic
+
+	column LowerIsBetter
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e61c307-bf58-5ef4-bb58-78249301b145
+		summarizeBy: none
+		sourceColumn: LowerIsBetter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KMBA_KPI = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [KPIKey = text, Service = text, ServiceOrder = Int64.Type, Indicator = text, IndicatorOrder = Int64.Type, Value = number, Scale = text, ValueFormat = text, Unit = text, MoM = number, YoY = number, LowerIsBetter = Int64.Type], {
+				        {"IPS-USERS", "IPS (Instant Payment)", 1, "Number of Users", 1, 5540000, "M", "0.00", "", 0.0166, 0.184, 0},
+				        {"IPS-TXN", "IPS (Instant Payment)", 1, "Number of Transactions", 2, 40630000, "M", "0.00", "", -0.0251, 0.127, 0},
+				        {"IPS-VAL", "IPS (Instant Payment)", 1, "Value of Transactions", 3, 3080000000, "B", "0.00", "JOD", -0.0386, 0.362, 0},
+				        {"IPS-ATV", "IPS (Instant Payment)", 1, "Average Transaction Value (ATV)", 4, 75.78, "", "0.00", "JOD", -0.0138, 0.059, 0},
+				        {"CLIQ-USERS", "CliQ", 2, "Number of Users", 1, 2440000, "M", "0.00", "", 0.021, 0.152, 0},
+				        {"CLIQ-TXN", "CliQ", 2, "Number of Transactions", 2, 23310000, "M", "0.00", "", -0.029, 0.098, 0},
+				        {"CLIQ-VAL", "CliQ", 2, "Value of Transactions", 3, 2340000000, "B", "0.00", "JOD", -0.038, 0.35, 0},
+				        {"CLIQ-ATV", "CliQ", 2, "Average Transaction Value (ATV)", 4, 100.3, "", "0.0", "JOD", -0.01, 0.047, 0},
+				        {"JMP-USERS", "JoMoPay", 3, "Number of Users", 1, 3100000, "M", "0.00", "", 0.0131, 0.216, 0},
+				        {"JMP-TXN", "JoMoPay", 3, "Number of Transactions", 2, 17320000, "M", "0.00", "", -0.0198, 0.143, 0},
+				        {"JMP-VAL", "JoMoPay", 3, "Value of Transactions", 3, 739000000, "M", "0", "JOD", -0.0403, 0.4, 0},
+				        {"JMP-ATV", "JoMoPay", 3, "Average Transaction Value (ATV)", 4, 42.67, "", "0.00", "JOD", -0.0209, 0.061, 0},
+				        {"ECCU-CHQ-N", "ECCU", 5, "Number of Cheques", 1, 532000, "K", "0", "", -0.0432, 0.086, 0},
+				        {"ECCU-CHQ-V", "ECCU", 5, "Value of Cheques", 2, 3800000000, "B", "0.00", "JOD", -0.0026, 0.073, 0},
+				        {"ECCU-RET-N", "ECCU", 5, "Number of Returned Cheques", 3, 15100, "K", "0.0", "", -0.0563, -0.084, 1},
+				        {"ECCU-RET-V", "ECCU", 5, "Value of Returned Cheques", 4, 134400000, "M", "0.0", "JOD", 0.1718, 0.125, 1}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

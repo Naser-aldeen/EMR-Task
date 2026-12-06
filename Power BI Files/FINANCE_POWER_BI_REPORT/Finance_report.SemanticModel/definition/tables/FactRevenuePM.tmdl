@@ -1,0 +1,67 @@
+table FactRevenuePM
+	lineageTag: 590e373c-d06f-5f5f-871a-8019e88468f6
+
+	column ParticipantID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20493f7d-4a3b-5879-bbda-961480ceb44d
+		summarizeBy: none
+		sourceColumn: ParticipantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d61b98d-4182-5d5e-9ab3-8d7abd25594f
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactRevenuePM = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [ParticipantID = Int64.Type, Amount = Int64.Type],
+				        {
+				            {1, 16646},
+				            {2, 12761},
+				            {3, 14089},
+				            {4, 10546},
+				            {5, 10732},
+				            {6, 10692},
+				            {7, 9272},
+				            {8, 10849},
+				            {9, 9902},
+				            {10, 9708},
+				            {11, 9183},
+				            {12, 7854},
+				            {13, 8421},
+				            {14, 7538},
+				            {15, 8944},
+				            {16, 7729},
+				            {17, 8065},
+				            {18, 6771},
+				            {19, 6910},
+				            {20, 6380},
+				            {21, 2304},
+				            {22, 1324},
+				            {23, 1405},
+				            {24, 1384},
+				            {25, 907},
+				            {26, 822},
+				            {27, 844},
+				            {28, 738},
+				            {29, 637}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

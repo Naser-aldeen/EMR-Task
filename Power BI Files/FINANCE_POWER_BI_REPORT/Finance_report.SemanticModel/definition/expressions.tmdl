@@ -1,0 +1,12 @@
+expression ServerName = "localhost\MSSQLSERVER01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6c1f0e52-3a4b-4d7e-9b10-1a2b3c4d5e01
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression DatabaseName = "ERM Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6c1f0e52-3a4b-4d7e-9b10-1a2b3c4d5e02
+
+	annotation PBI_ResultType = Text
+

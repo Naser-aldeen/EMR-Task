@@ -1,0 +1,56 @@
+table CliQFeeCharging
+	lineageTag: cc0334bc-bcf8-5c7e-872d-a3c593aa67df
+
+	column FeeChargingTxns
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c1fe793-c2f6-5f78-8ef8-1701d7684dfb
+		summarizeBy: sum
+		sourceColumn: FeeChargingTxns
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTxns
+		dataType: int64
+		formatString: 0
+		lineageTag: 161509ca-06de-5ad1-af22-a4390482ef7f
+		summarizeBy: sum
+		sourceColumn: TotalTxns
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeChargingValue
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b68444e-6e93-5f96-9b9f-704ee6f639df
+		summarizeBy: sum
+		sourceColumn: FeeChargingValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalValue
+		dataType: int64
+		formatString: 0
+		lineageTag: 173e117e-094c-5de3-8975-c8a63673c7c8
+		summarizeBy: sum
+		sourceColumn: TotalValue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CliQFeeCharging = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [FeeChargingTxns = Int64.Type, TotalTxns = Int64.Type, FeeChargingValue = Int64.Type, TotalValue = Int64.Type],
+				        {
+				            {379500, 5060000, 110800000, 527700000}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,222 @@
+table _Measures
+	lineageTag: 9f57c4b1-0e3a-5f06-a826-b2dcf7879df9
+
+	measure Revenue = SUM(FactRevenue[Amount])
+		formatString: #,0
+		displayFolder: 01 Revenue
+		lineageTag: 6722f2a8-97ab-50f6-8ccc-ae6e6f9f57b2
+
+	measure 'ECCU Revenue' = CALCULATE([Revenue], FactRevenue[Stream] = "ECCU")
+		formatString: #,0
+		displayFolder: 01 Revenue
+		lineageTag: 35f399bc-e8a3-5122-a6b9-01d57ad69809
+
+	measure 'CliQ Revenue' = CALCULATE([Revenue], FactRevenue[Stream] = "CliQ")
+		formatString: #,0
+		displayFolder: 01 Revenue
+		lineageTag: d5e12acc-f9bc-58eb-88d7-f136e92869b1
+
+	measure 'Revenue PM' = SUM(FactRevenuePM[Amount])
+		formatString: #,0
+		displayFolder: 01 Revenue
+		lineageTag: 28672248-6378-5f0b-9929-78d3273f390c
+
+	measure 'Revenue vs PM' = [Revenue] - [Revenue PM]
+		formatString: +#,0;-#,0;0
+		displayFolder: 01 Revenue
+		lineageTag: e935ecb8-c175-59c9-810f-920822ef2649
+
+	measure 'Revenue MoM %' = DIVIDE([Revenue] - [Revenue PM], [Revenue PM])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Revenue
+		lineageTag: 117bc664-6ad3-5dd1-82c3-1f7a535158a7
+
+	measure 'Revenue YoY % (illustrative)' = SELECTEDVALUE(ReportPeriod[YoYPct])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01 Revenue
+		lineageTag: e191d808-a2b8-5a1d-8261-cae32669a2c8
+
+	measure 'Revenue Total All Participants' = CALCULATE([Revenue], ALL(DimParticipant))
+		formatString: #,0
+		displayFolder: 01 Revenue
+		lineageTag: e822effd-81b0-59de-9f29-285827deb43a
+
+	measure 'Revenue Share %' = DIVIDE([Revenue], [Revenue Total All Participants])
+		formatString: 0.0%
+		displayFolder: 01 Revenue
+		lineageTag: 1c29cab0-5009-5039-85a8-83829ff5e0f9
+
+	measure Rank = IF(HASONEVALUE(DimParticipant[Participant]), RANKX(FILTER(ALL(DimParticipant), DimParticipant[ParticipantType] = SELECTEDVALUE(DimParticipant[ParticipantType])), [Revenue], , DESC, DENSE))
+		formatString: 0
+		displayFolder: 02 Ranking
+		lineageTag: 89ab32f0-748b-588b-9784-094de04033b3
+
+	measure 'Rank PM' = IF(HASONEVALUE(DimParticipant[Participant]), RANKX(FILTER(ALL(DimParticipant), DimParticipant[ParticipantType] = SELECTEDVALUE(DimParticipant[ParticipantType])), [Revenue PM], , DESC, DENSE))
+		formatString: 0
+		displayFolder: 02 Ranking
+		lineageTag: de71401e-6b83-5ad9-a3e5-e9704c4dc892
+
+	measure 'Rank Move' = IF(HASONEVALUE(DimParticipant[Participant]), VAR mv = [Rank PM] - [Rank] RETURN IF(mv = 0, "–", IF(mv > 0, "▲" & mv, "▼" & ABS(mv))))
+		displayFolder: 02 Ranking
+		lineageTag: 3fd3db7d-b83c-510a-be79-2013fb4f9368
+
+	measure 'Rank Move Colour' = VAR mv = [Rank PM] - [Rank] RETURN IF(ISBLANK(mv) || mv = 0, "#5B6472", IF(mv > 0, "#17803D", "#B42318"))
+		displayFolder: 02 Ranking
+		lineageTag: 395e1bff-5b1c-567d-975d-9c9527b8b361
+
+	measure 'Revenue vs PM Colour' = IF([Revenue vs PM] > 0, "#17803D", IF([Revenue vs PM] < 0, "#B42318", "#5B6472"))
+		displayFolder: 02 Ranking
+		lineageTag: ba884d02-392e-5362-bb87-9e70f3e80641
+
+	measure 'Source Revenue' = SUM(FactSourceRevenue[Amount])
+		formatString: #,0
+		displayFolder: 03 Source mix
+		lineageTag: 99936750-59ea-5b6c-b68f-07aaa7120984
+
+	measure 'Source Revenue PM' = SUM(FactSourceRevenue[AmountPM])
+		formatString: #,0
+		displayFolder: 03 Source mix
+		lineageTag: dffa13ae-160d-54e0-8c11-0e453d99673f
+
+	measure 'Source vs PM' = [Source Revenue] - [Source Revenue PM]
+		formatString: +#,0;-#,0;+0
+		displayFolder: 03 Source mix
+		lineageTag: f831f456-92cc-5638-9773-da04982a7971
+
+	measure 'Source Share %' = DIVIDE([Source Revenue], CALCULATE([Source Revenue], ALL(DimSource)))
+		formatString: 0%
+		displayFolder: 03 Source mix
+		lineageTag: 5dd3138e-227a-54be-9048-55ae51a581bd
+
+	measure 'Source vs PM Colour' = IF([Source vs PM] > 0, "#FDB813", "#3B3F4C")
+		displayFolder: 03 Source mix
+		lineageTag: 55db26f3-ee49-566d-a689-a93918c498e9
+
+	measure 'Flow Revenue' = SUM(FactFlow[Amount])
+		formatString: #,0
+		displayFolder: 03 Source mix
+		lineageTag: b1a9091d-071d-56cf-be8c-0fee757d3c4c
+
+	measure 'CliQ Fee Txn %' = DIVIDE(SUM(CliQFeeCharging[FeeChargingTxns]), SUM(CliQFeeCharging[TotalTxns]))
+		formatString: 0.0%
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: aced2375-b813-5d99-b5a9-9053c4f17ed6
+
+	measure 'CliQ Fee Txn % Remainder' = 1 - [CliQ Fee Txn %]
+		formatString: 0.0%
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: d3aec02e-9479-5ff3-80ed-0c34b1b4f01c
+
+	measure 'CliQ Fee Value %' = DIVIDE(SUM(CliQFeeCharging[FeeChargingValue]), SUM(CliQFeeCharging[TotalValue]))
+		formatString: 0.0%
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: 527eb633-c65b-5470-b4a6-92c795882c67
+
+	measure 'CliQ Fee Value % Remainder' = 1 - [CliQ Fee Value %]
+		formatString: 0.0%
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: 99dbd52e-d1a6-5707-bd6e-f80895e23993
+
+	measure 'CliQ Fee Txn Caption' = FORMAT(SUM(CliQFeeCharging[FeeChargingTxns]) / 1000, "0.0") & "K of " & FORMAT(SUM(CliQFeeCharging[TotalTxns]) / 1000000, "0.00") & "M transactions"
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: ece49e8d-cdc8-59cb-ae33-11f1dbca2d1b
+
+	measure 'CliQ Fee Value Caption' = FORMAT(SUM(CliQFeeCharging[FeeChargingValue]) / 1000000, "0.0") & "M of " & FORMAT(SUM(CliQFeeCharging[TotalValue]) / 1000000, "0.0") & "M JOD"
+		displayFolder: 04 CliQ fee-charging
+		lineageTag: fb98482b-abe4-5be2-9813-5df0c2e2c0d2
+
+	measure 'Report Subtitle' = SELECTEDVALUE(ReportPeriod[Subtitle])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 14bfa613-0902-58a6-85ac-093bf7138c8a
+
+	measure 'Revenue Split Caption' = "ECCU " & FORMAT([ECCU Revenue], "#,0") & " + CliQ " & FORMAT([CliQ Revenue], "#,0")
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 8672f15b-d078-585d-8191-02e300217cb6
+
+	measure 'MoM Chip' = VAR v = [Revenue MoM %] RETURN IF(ISBLANK(v), "–", IF(v > 0, "▲ +", IF(v < 0, "▼ ", "– ")) & FORMAT(v, "0.00%"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 8946e72b-3471-5711-a65c-5bb2c7e0ea1c
+
+	measure 'MoM Chip Fill' = VAR v = [Revenue MoM %] RETURN IF(ISBLANK(v) || v = 0, "#EEF0F4", IF(v > 0, "#E6F5EC", "#FCE9E9"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 4a3511e5-2226-552c-ab99-cb264dbc6292
+
+	measure 'MoM Chip Text Colour' = VAR v = [Revenue MoM %] RETURN IF(ISBLANK(v) || v = 0, "#5B6472", IF(v > 0, "#17803D", "#B42318"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 53a5e9a6-6f44-5eae-a660-f243a2621282
+
+	measure 'MoM Caption' = "vs " & SELECTEDVALUE(ReportPeriod[PriorMonth])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 91c4e2f4-76f0-5633-aca0-1d829d4abfe7
+
+	measure 'YoY Chip' = VAR v = [Revenue YoY % (illustrative)] RETURN IF(ISBLANK(v), "–", IF(v > 0, "▲ +", IF(v < 0, "▼ ", "– ")) & FORMAT(v, "0.0%"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 0f965205-17d9-5a9a-8195-a8c8d236b554
+
+	measure 'YoY Chip Fill' = VAR v = [Revenue YoY % (illustrative)] RETURN IF(ISBLANK(v) || v = 0, "#EEF0F4", IF(v > 0, "#E6F5EC", "#FCE9E9"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 14731ab7-d4c6-5833-802a-e14e30bd5d01
+
+	measure 'YoY Chip Text Colour' = VAR v = [Revenue YoY % (illustrative)] RETURN IF(ISBLANK(v) || v = 0, "#5B6472", IF(v > 0, "#17803D", "#B42318"))
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 7d24027e-f230-5ce3-8a25-20eb07002c56
+
+	measure 'YoY Caption' = "vs " & SELECTEDVALUE(ReportPeriod[LYMonth]) & " · " & SELECTEDVALUE(ReportPeriod[YoYNote])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 39c2ba99-a324-5922-8b93-737644e05fea
+
+	measure 'Flow Subtitle' = SELECTEDVALUE(ReportPeriod[CurrentMonthName]) & " revenue by paying participant and source, JOD · ECCU and CliQ"
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 4d235224-1345-5a3d-a19e-cae7bbdfe7ba
+
+	measure 'Change Title' = "What changed vs " & SELECTEDVALUE(ReportPeriod[PriorMonthName])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: f731090d-7b7b-5322-89f4-fa89b77003f2
+
+	measure 'Net Change Text' = FORMAT([Revenue vs PM], "+#,0;-#,0;0") & " JOD"
+		displayFolder: 05 Text and colour helpers
+		lineageTag: acf43078-2af4-51c4-bcf1-febc7ba237ef
+
+	measure 'Net Change Caption' = "net change (" & FORMAT([Revenue MoM %], "+0.00%;-0.00%;0.00%") & ")"
+		displayFolder: 05 Text and colour helpers
+		lineageTag: bae7e58d-812a-52a6-aa3d-2bcaeb4ff0f7
+
+	measure 'Net Change Colour' = IF([Revenue vs PM] >= 0, "#B07D00", "#B42318")
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 35263fa3-2557-55df-b115-6c5cc0258ef3
+
+	measure 'Bank Subtitle' = CALCULATE(DISTINCTCOUNT(DimParticipant[Participant]), DimParticipant[ParticipantType] = "Bank") & " banks · revenue in JOD · change vs " & SELECTEDVALUE(ReportPeriod[PriorMonthName])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: cfa7858f-255c-5417-bf6d-af4ada175ee9
+
+	measure 'PSP Subtitle' = CALCULATE(DISTINCTCOUNT(DimParticipant[Participant]), DimParticipant[ParticipantType] = "mPSP") & " mPSPs · revenue in JOD · change vs " & SELECTEDVALUE(ReportPeriod[PriorMonthName])
+		displayFolder: 05 Text and colour helpers
+		lineageTag: 812d9ae4-2d25-5405-93a7-f404456f2101
+
+	column Dummy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e11acebc-d382-5996-8aec-8a4195e557de
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Dummy = Int64.Type],
+				        {
+				            {1}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,132 @@
+table KMBA_Interop
+	lineageTag: 783580f3-52e5-5499-9ef1-c78dcf606629
+
+	measure 'Interop Txns (M)' = SUM(KMBA_Interop[Transactions_M])
+		formatString: 0.00"M"
+		lineageTag: 8ad78267-dfeb-5824-b642-0bd55166fe72
+
+	measure 'Interop Value (M JOD)' = SUM(KMBA_Interop[Value_MJOD])
+		formatString: 0.0"M"
+		lineageTag: 9b06e4a7-cf62-5dcc-8710-354f91810c3d
+
+	measure 'Interop Txn Text' = VAR _v = SELECTEDVALUE(KMBA_Interop[Transactions_M]) RETURN IF(ISBLANK(_v), BLANK(), FORMAT(_v, "0.00", "en-US") & "M")
+		lineageTag: fea6f030-22e1-5c8f-9473-4eff5cc1c9bb
+
+	measure 'Interop Val Text' = VAR _v = SELECTEDVALUE(KMBA_Interop[Value_MJOD]) RETURN IF(ISBLANK(_v), BLANK(), FORMAT(_v, "0.0", "en-US") & "M JOD")
+		lineageTag: 8a333542-4dd8-556f-b804-0cc5411120cf
+
+	measure 'IOP Txn MoM Text' = VAR _x = SELECTEDVALUE(KMBA_Interop[Txn_MoM]) RETURN IF(ISBLANK(_x), "– MoM", IF(_x > 0, "▲ +", IF(_x < 0, "▼ −", "")) & FORMAT(ABS(_x), "0.00%", "en-US") & " MoM")
+		lineageTag: c5f7396c-0c0b-5796-9cb5-16927ded9b7b
+
+	measure 'IOP Txn MoM Tone' = VAR _x = SELECTEDVALUE(KMBA_Interop[Txn_MoM]) RETURN IF(ISBLANK(_x) || _x = 0, "neutral", IF(_x > 0, "good", "bad"))
+		isHidden
+		lineageTag: ac481f69-9848-588b-88fc-4ef487ed574c
+
+	measure 'IOP Txn MoM Font Color' = SWITCH([IOP Txn MoM Tone], "good", "#12873F", "bad", "#C62828", "#6B7287")
+		isHidden
+		lineageTag: c723b037-4114-5242-b807-5196ef13e486
+
+	measure 'IOP Txn MoM Bg Color' = SWITCH([IOP Txn MoM Tone], "good", "#E6F5EC", "bad", "#FCE9E9", "#EEF0F4")
+		isHidden
+		lineageTag: cf4343c6-f086-50df-8a8c-eb10e122b698
+
+	measure 'IOP Val MoM Text' = VAR _x = SELECTEDVALUE(KMBA_Interop[Value_MoM]) RETURN IF(ISBLANK(_x), "– MoM", IF(_x > 0, "▲ +", IF(_x < 0, "▼ −", "")) & FORMAT(ABS(_x), "0.00%", "en-US") & " MoM")
+		lineageTag: b7fa3b84-27b7-5d75-8cb7-bfcd659918fe
+
+	measure 'IOP Val MoM Tone' = VAR _x = SELECTEDVALUE(KMBA_Interop[Value_MoM]) RETURN IF(ISBLANK(_x) || _x = 0, "neutral", IF(_x > 0, "good", "bad"))
+		isHidden
+		lineageTag: 2729d477-7062-55ed-b28e-36b9929cd6aa
+
+	measure 'IOP Val MoM Font Color' = SWITCH([IOP Val MoM Tone], "good", "#12873F", "bad", "#C62828", "#6B7287")
+		isHidden
+		lineageTag: c1095417-c012-599a-b33e-5d495e4dad37
+
+	measure 'IOP Val MoM Bg Color' = SWITCH([IOP Val MoM Tone], "good", "#E6F5EC", "bad", "#FCE9E9", "#EEF0F4")
+		isHidden
+		lineageTag: f39be457-9d08-56d8-a8d0-4197608a0167
+
+	measure 'Interop Total Text' = "Total across both directions: " & FORMAT(SUM(KMBA_Interop[Transactions_M]), "0.00", "en-US") & "M transactions · " & FORMAT(SUM(KMBA_Interop[Value_MJOD]), "0.0", "en-US") & "M JOD"
+		lineageTag: 9ef3b448-53f6-5456-a6d0-ce091267ed81
+
+	column DirectionKey
+		dataType: string
+		lineageTag: 42ca4d7a-66ef-5210-a88f-87acc051c4b6
+		summarizeBy: none
+		sourceColumn: DirectionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: 24b5d8c5-afb1-5eec-b6f4-8651d351613b
+		summarizeBy: none
+		sourceColumn: Direction
+		sortByColumn: DirectionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DirectionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8709e52e-757a-50bc-a48c-8acfead2605d
+		summarizeBy: none
+		sourceColumn: DirectionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RouteDetail
+		dataType: string
+		lineageTag: a05bdd6a-adee-5140-9af7-646a669f70e3
+		summarizeBy: none
+		sourceColumn: RouteDetail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transactions_M
+		dataType: double
+		lineageTag: a9e82c37-9c32-504e-8a8b-33d1a3db7c4d
+		summarizeBy: sum
+		sourceColumn: Transactions_M
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value_MJOD
+		dataType: double
+		lineageTag: c03d72b8-e9c2-5487-b4de-a96b30a62747
+		summarizeBy: sum
+		sourceColumn: Value_MJOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Txn_MoM
+		dataType: double
+		lineageTag: 3f77ed3a-989d-53cb-8557-197ba61f1f56
+		summarizeBy: none
+		sourceColumn: Txn_MoM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value_MoM
+		dataType: double
+		lineageTag: 5e524110-564b-5e0a-8799-558218299a4b
+		summarizeBy: none
+		sourceColumn: Value_MoM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KMBA_Interop = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [DirectionKey = text, Direction = text, DirectionOrder = Int64.Type, RouteDetail = text, Transactions_M = number, Value_MJOD = number, Txn_MoM = number, Value_MoM = number], {
+				        {"B2P", "Banks → PSPs", 1, "CliQ → JoMoPay wallets", 1.42, 96.4, 0.034, 0.021},
+				        {"P2B", "PSPs → Banks", 2, "JoMoPay wallets → CliQ", 1.18, 78.9, -0.012, -0.008}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

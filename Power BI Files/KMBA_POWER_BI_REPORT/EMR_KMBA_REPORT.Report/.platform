@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EMR_KMBA_REPORT"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "65262bfa-3745-4e02-86bd-6364924add7d"
+  }
+}

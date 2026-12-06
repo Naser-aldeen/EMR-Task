@@ -1,0 +1,54 @@
+table DimFlowGroup
+	lineageTag: 89fcaa9d-93cc-5f15-b7ec-9ee163cf8a26
+
+	column FlowGroupID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 222b7a1c-d2f6-51eb-b1dd-ffadd3b6d857
+		summarizeBy: none
+		sourceColumn: FlowGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FlowGroup
+		dataType: string
+		lineageTag: bf1defbb-3f6c-549b-b48a-0718c95bd5ce
+		summarizeBy: none
+		sourceColumn: FlowGroup
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3feec5e-70b2-5cb3-aacc-8ab0aa6f83f8
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFlowGroup = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [FlowGroupID = Int64.Type, FlowGroup = text, SortOrder = Int64.Type],
+				        {
+				            {1, "ABC Bank", 1},
+				            {2, "Islamic International Arab Bank", 2},
+				            {3, "Bank of Jordan", 3},
+				            {4, "Citibank", 4},
+				            {5, "Invest Bank", 5},
+				            {6, "Other 24 participants", 6}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

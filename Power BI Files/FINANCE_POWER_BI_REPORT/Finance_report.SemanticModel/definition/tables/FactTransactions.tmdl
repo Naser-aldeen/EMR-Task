@@ -1,0 +1,96 @@
+table FactTransactions
+	lineageTag: 65927b20-6066-41bf-9ed0-e26c34dc42d9
+
+	column FactID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9caac444-e35a-4625-b66c-253c03d3083c
+		summarizeBy: count
+		sourceColumn: FactID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 54409a94-9437-4933-ac78-a45d6ff57fe7
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParticipantID
+		dataType: int64
+		formatString: 0
+		lineageTag: 337d2784-4e5a-4f7b-be4f-87339a560816
+		summarizeBy: none
+		sourceColumn: ParticipantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Side
+		dataType: string
+		lineageTag: 1553a5c6-ee92-4263-9157-352103937031
+		summarizeBy: none
+		sourceColumn: Side
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: 10e7b8a2-0690-4695-ae1e-00860693a527
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column DirectionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 86af33ed-94d1-4917-93b7-61afd26c21f7
+		summarizeBy: none
+		sourceColumn: DirectionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserID
+		dataType: int64
+		formatString: 0
+		lineageTag: d67eeb76-969f-43cd-bc21-5431508e5d5c
+		summarizeBy: count
+		sourceColumn: UserID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: dab0eed8-b793-4bb3-a322-2902c543fe15
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TransactionTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a953ac2-f351-4e00-bc99-0997ec0e800b
+		summarizeBy: none
+		sourceColumn: TransactionTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTransactions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\MSSQLSERVER01", "ERM Data"),
+				    dbo_FactTransactions = Source{[Schema="dbo",Item="FactTransactions"]}[Data]
+				in
+				    dbo_FactTransactions
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

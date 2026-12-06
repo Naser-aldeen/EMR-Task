@@ -1,0 +1,95 @@
+table FactRevenue
+	lineageTag: d5badb19-2f38-54d1-9ee4-70e1bd7b9713
+
+	column ParticipantID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de01e948-61fb-5338-933d-eb98eb94ba4d
+		summarizeBy: none
+		sourceColumn: ParticipantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stream
+		dataType: string
+		lineageTag: 5eb7a455-6874-5046-a8b4-29766e0db774
+		summarizeBy: none
+		sourceColumn: Stream
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: a30de2f7-406c-5d8f-82b4-cd3dec363224
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactRevenue = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [ParticipantID = Int64.Type, Stream = text, Amount = Int64.Type],
+				        {
+				            {1, "ECCU", 13759},
+				            {1, "CliQ", 3472},
+				            {2, "ECCU", 12889},
+				            {2, "CliQ", 1233},
+				            {3, "ECCU", 8838},
+				            {3, "CliQ", 5151},
+				            {4, "ECCU", 8032},
+				            {4, "CliQ", 3916},
+				            {5, "ECCU", 5426},
+				            {5, "CliQ", 5543},
+				            {6, "ECCU", 6180},
+				            {6, "CliQ", 4731},
+				            {7, "ECCU", 8315},
+				            {7, "CliQ", 1903},
+				            {8, "ECCU", 6407},
+				            {8, "CliQ", 3687},
+				            {9, "ECCU", 8157},
+				            {9, "CliQ", 1343},
+				            {10, "ECCU", 7594},
+				            {10, "CliQ", 1888},
+				            {11, "ECCU", 8747},
+				            {11, "CliQ", 614},
+				            {12, "ECCU", 4578},
+				            {12, "CliQ", 4076},
+				            {13, "ECCU", 7391},
+				            {13, "CliQ", 1012},
+				            {14, "ECCU", 5068},
+				            {14, "CliQ", 3216},
+				            {15, "ECCU", 4096},
+				            {15, "CliQ", 4050},
+				            {16, "ECCU", 5830},
+				            {16, "CliQ", 2085},
+				            {17, "ECCU", 6915},
+				            {17, "CliQ", 985},
+				            {18, "ECCU", 5223},
+				            {18, "CliQ", 1603},
+				            {19, "ECCU", 3736},
+				            {19, "CliQ", 3086},
+				            {20, "ECCU", 3144},
+				            {20, "CliQ", 2519},
+				            {21, "CliQ", 2523},
+				            {22, "CliQ", 1411},
+				            {23, "CliQ", 1345},
+				            {24, "CliQ", 1291},
+				            {25, "CliQ", 902},
+				            {26, "CliQ", 887},
+				            {27, "CliQ", 872},
+				            {28, "CliQ", 768},
+				            {29, "CliQ", 689}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

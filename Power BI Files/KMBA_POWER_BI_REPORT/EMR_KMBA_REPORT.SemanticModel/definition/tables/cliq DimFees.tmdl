@@ -1,0 +1,35 @@
+table 'cliq DimFees'
+	lineageTag: b9417ca2-1dac-4ffe-a0fe-5a055d586c75
+
+	column RangeOfValue
+		dataType: string
+		lineageTag: efda29ec-22d5-429b-a6db-87a4726063a7
+		summarizeBy: none
+		sourceColumn: RangeOfValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fees
+		dataType: double
+		lineageTag: 473090db-3688-4b21-a983-943f2194c94a
+		summarizeBy: sum
+		sourceColumn: Fees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'cliq DimFees' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost\MSSQLSERVER01"),
+				    #"ERM Data" = Source{[Name="ERM Data"]}[Data],
+				    cliq_DimFees = #"ERM Data"{[Schema="cliq",Item="DimFees"]}[Data]
+				in
+				    cliq_DimFees
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

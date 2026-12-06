@@ -1,0 +1,84 @@
+table ReportPeriod
+	lineageTag: 490f4a35-84c6-5096-8f9a-25765fea2fd0
+
+	column Subtitle
+		dataType: string
+		lineageTag: e9504d7c-602e-5736-ba71-7fbfdaf11bf4
+		summarizeBy: none
+		sourceColumn: Subtitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentMonth
+		dataType: string
+		lineageTag: 3d3b8c27-6bbe-546c-9a3b-c0f5950e7eb8
+		summarizeBy: none
+		sourceColumn: CurrentMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentMonthName
+		dataType: string
+		lineageTag: 71231132-9d01-5800-b8df-e2b63d017308
+		summarizeBy: none
+		sourceColumn: CurrentMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorMonth
+		dataType: string
+		lineageTag: fe9c94a0-40a0-502b-9ecc-aee3b6b2df45
+		summarizeBy: none
+		sourceColumn: PriorMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorMonthName
+		dataType: string
+		lineageTag: 9263a3f2-6856-58e7-a5dd-91e4e9461ebf
+		summarizeBy: none
+		sourceColumn: PriorMonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LYMonth
+		dataType: string
+		lineageTag: bad3da4f-de6c-5922-a8a4-498ee7623f66
+		summarizeBy: none
+		sourceColumn: LYMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column YoYNote
+		dataType: string
+		lineageTag: 943802bf-c34d-5bc1-ba6e-adf6e9829c5a
+		summarizeBy: none
+		sourceColumn: YoYNote
+
+		annotation SummarizationSetBy = Automatic
+
+	column YoYPct
+		dataType: double
+		lineageTag: d855c12a-d710-5587-88a2-3b47bb90d66a
+		summarizeBy: none
+		sourceColumn: YoYPct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReportPeriod = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Subtitle = text, CurrentMonth = text, CurrentMonthName = text, PriorMonth = text, PriorMonthName = text, LYMonth = text, YoYNote = text, YoYPct = number],
+				        {
+				            {"Week one of Nov 2026", "October 2026", "October", "September 2026", "September", "October 2025", "illustrative", 0.074}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

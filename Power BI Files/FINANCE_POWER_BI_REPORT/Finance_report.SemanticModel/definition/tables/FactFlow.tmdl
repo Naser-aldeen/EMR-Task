@@ -1,0 +1,84 @@
+table FactFlow
+	lineageTag: e5e0bfc8-7462-5b1d-b481-488764a35f1f
+
+	column FlowGroupID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d5f818f-083d-52bd-ad96-705f13ec1472
+		summarizeBy: none
+		sourceColumn: FlowGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8574e568-6ee3-5d2d-870d-50f388903279
+		summarizeBy: none
+		sourceColumn: SourceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d6c265-58bd-507a-951a-2e56332516f0
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactFlow = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [FlowGroupID = Int64.Type, SourceID = Int64.Type, Amount = Int64.Type],
+				        {
+				            {1, 1, 3472},
+				            {1, 2, 6548},
+				            {1, 3, 5305},
+				            {1, 4, 1492},
+				            {1, 5, 414},
+				            {1, 6, 0},
+				            {2, 1, 1233},
+				            {2, 2, 6154},
+				            {2, 3, 4989},
+				            {2, 4, 1497},
+				            {2, 5, 166},
+				            {2, 6, 83},
+				            {3, 1, 5151},
+				            {3, 2, 4002},
+				            {3, 3, 3335},
+				            {3, 4, 1501},
+				            {3, 5, 0},
+				            {3, 6, 0},
+				            {4, 1, 3916},
+				            {4, 2, 3598},
+				            {4, 3, 2928},
+				            {4, 4, 1506},
+				            {4, 5, 0},
+				            {4, 6, 0},
+				            {5, 1, 5543},
+				            {5, 2, 2220},
+				            {5, 3, 1726},
+				            {5, 4, 1480},
+				            {5, 5, 0},
+				            {5, 6, 0},
+				            {6, 1, 47486},
+				            {6, 2, 36598},
+				            {6, 3, 29337},
+				            {6, 4, 22534},
+				            {6, 5, 1610},
+				            {6, 6, 1302}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

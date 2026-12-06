@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ServerName","DatabaseName","DimParticipant","DimSource","DimFlowGroup","FactRevenue","FactRevenuePM","FactSourceRevenue","FactFlow","ReportPeriod","CliQFeeCharging","_Measures","TransactionType","FactTransactions","eccu FactTable","eccu DimLookup","eccu DimBanks","DimDirection","DimDate","cliq DimParticipants","cliq DimFees"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimParticipant
+ref table DimSource
+ref table DimFlowGroup
+ref table FactRevenue
+ref table FactRevenuePM
+ref table FactSourceRevenue
+ref table FactFlow
+ref table ReportPeriod
+ref table CliQFeeCharging
+ref table _Measures
+ref table TransactionType
+ref table FactTransactions
+ref table 'eccu FactTable'
+ref table 'eccu DimLookup'
+ref table 'eccu DimBanks'
+ref table DimDirection
+ref table DimDate
+ref table 'cliq DimParticipants'
+ref table 'cliq DimFees'
+
+ref cultureInfo en-US
+

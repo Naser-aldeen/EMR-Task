@@ -1,0 +1,71 @@
+table 'eccu FactTable'
+	lineageTag: c96d40ed-99de-46ba-a2b2-6d06543de94d
+
+	column FactID
+		dataType: int64
+		formatString: 0
+		lineageTag: 48c588e4-4672-4c9a-b459-cb26aac801cc
+		summarizeBy: count
+		sourceColumn: FactID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7645a228-50d2-4945-a57b-6ab5dcd1ef52
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankID
+		dataType: int64
+		formatString: 0
+		lineageTag: c23ff2f0-c6d8-4167-a55b-ab8e19b8a8df
+		summarizeBy: none
+		sourceColumn: BankID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: a5bf67cf-22c8-412d-b870-904e07cc0f5e
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 7e7f7dec-a588-4248-bcf9-1cf24bec3b2b
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDLookup
+		dataType: int64
+		formatString: 0
+		lineageTag: fa1b0fb0-0848-4ec9-843d-903d1fcd2af2
+		summarizeBy: none
+		sourceColumn: IDLookup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'eccu FactTable' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost\MSSQLSERVER01"),
+				    #"ERM Data" = Source{[Name="ERM Data"]}[Data],
+				    eccu_FactTable = #"ERM Data"{[Schema="eccu",Item="FactTable"]}[Data]
+				in
+				    eccu_FactTable
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

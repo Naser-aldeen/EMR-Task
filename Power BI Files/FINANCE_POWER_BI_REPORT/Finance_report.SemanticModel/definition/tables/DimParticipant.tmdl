@@ -1,0 +1,74 @@
+table DimParticipant
+	lineageTag: 4a401177-844c-5e40-9dc4-16c2fc4fe7f7
+
+	column ParticipantID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 450f15b9-e759-5910-b33b-96f52ad8b480
+		summarizeBy: none
+		sourceColumn: ParticipantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participant
+		dataType: string
+		lineageTag: 5b924917-3f9f-5712-80d0-e3dc9f122029
+		summarizeBy: none
+		sourceColumn: Participant
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParticipantType
+		dataType: string
+		lineageTag: b117ec21-d94d-5ae4-be2c-982454aa2b44
+		summarizeBy: none
+		sourceColumn: ParticipantType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimParticipant = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [ParticipantID = Int64.Type, Participant = text, ParticipantType = text],
+				        {
+				            {1, "ABC Bank", "Bank"},
+				            {2, "Islamic International Arab Bank", "Bank"},
+				            {3, "Bank of Jordan", "Bank"},
+				            {4, "Citibank", "Bank"},
+				            {5, "Invest Bank", "Bank"},
+				            {6, "Standard Chartered Bank", "Bank"},
+				            {7, "Al Rajhi Bank", "Bank"},
+				            {8, "Jordan Kuwait Bank", "Bank"},
+				            {9, "Egyptian Arab Land Bank", "Bank"},
+				            {10, "Cairo Amman Bank", "Bank"},
+				            {11, "Jordan Islamic Bank", "Bank"},
+				            {12, "Arab Jordan Investment Bank", "Bank"},
+				            {13, "Housing Bank", "Bank"},
+				            {14, "Safwa Islamic Bank", "Bank"},
+				            {15, "Capital Bank of Jordan", "Bank"},
+				            {16, "Jordan Ahli Bank", "Bank"},
+				            {17, "Arab Bank", "Bank"},
+				            {18, "BLOM Bank", "Bank"},
+				            {19, "Bank al Etihad", "Bank"},
+				            {20, "Jordan Commercial Bank", "Bank"},
+				            {21, "Uwallet", "mPSP"},
+				            {22, "ALWPPAY", "mPSP"},
+				            {23, "CSC", "mPSP"},
+				            {24, "Dinarak", "mPSP"},
+				            {25, "Orange Money", "mPSP"},
+				            {26, "MadPay", "mPSP"},
+				            {27, "MEPS", "mPSP"},
+				            {28, "Zain Cash", "mPSP"},
+				            {29, "Gadha", "mPSP"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

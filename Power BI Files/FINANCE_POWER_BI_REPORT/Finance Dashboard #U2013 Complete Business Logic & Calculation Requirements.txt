@@ -1,0 +1,404 @@
+# Finance Dashboard – Complete Business Logic & Calculation Requirements
+
+## 1. Project Objective
+
+Complete and fix the existing Finance Dashboard Power BI project.
+
+**Important:**
+- This is an existing project, not a request to create a new dashboard from scratch.
+- Preserve the existing report design, layout, charts, KPI cards, relationships, filters, and business logic wherever possible.
+- Do not remove existing visuals or measures without a clear technical reason.
+- The dashboard must work correctly after I connect it to the SQL Server database and refresh the data.
+
+## 2. Data Source
+
+Use the existing SQL Server database:
+
+- **Server:** `localhost\MSSQLSERVER01`
+- **Database:** `ERM Data`
+
+There are 9 original SQL Server tables.
+
+Important existing model tables and configurations:
+
+- `FactTransactions`
+- `TransactionType`
+- `DimDate`
+- `cliq DimFees`
+- `Cfg_BankAlias`
+- `Dim_RevenueCategory`
+- `_Measures`
+
+Do not create duplicate source tables or replace existing source data unnecessarily.
+
+### Important notes
+- `cliq DimFees` already exists in SQL Server and in the Power BI model.
+- `cliq DimFees` is currently not connected through relationships to other tables. Use DAX lookup/filter logic if needed; do not create an incorrect relationship just to make the calculation work.
+- `cliq DimFees` contains 100 tariff ranges, from `1 - 100` up to `9901 - 10000`.
+- The fees range from 0.20 JOD to 1.19 JOD, increasing by 0.01 JOD per tariff level.
+- All fees are in Jordanian Dinars (JOD).
+- `Cfg_BankAlias` already contains the original bank mapping. Preserve it.
+- CliQ includes 9 additional mPSPs beyond the original ECCU/CliQ banks. Preserve these entities and do not exclude them or automatically classify them as banks.
+- `Dim_RevenueCategory` already contains 8 revenue categories. Use the actual existing category names.
+
+---
+
+# 3. Finance Calculations
+
+## A. Cheque Revenue
+
+This is the confirmed business formula:
+
+**Cheque Revenue = Additional Fees + (Successful Cheques × 0.30 JOD)**
+
+Breakdown:
+
+1. Count successful cheques only.
+2. Multiply the successful cheque count by 0.30 JOD.
+3. Add all applicable additional fees.
+4. The result is Cheque Revenue.
+
+Important:
+- Additional Fees are part of Cheque Revenue.
+- Do not report Additional Fees as a separate amount outside Cheque Revenue and then add them again.
+- Avoid double counting.
+- Verify the correct successful-cheque status and transaction filters from the actual source data and existing model.
+
+## B. Additional Fees
+
+Additional Fees must be included in Cheque Revenue.
+
+The existing business logic and service-fee configuration must be inspected before changing anything.
+
+Previously discussed fee values include:
+
+| Service | Fee |
+|---|---:|
+| Auto Accept | 0.80 JOD |
+| Debit Cap | 0.30 JOD |
+| Session Extension | 0.50 JOD |
+| System Subscription | 0.40 JOD |
+
+Treat these as values to verify against the existing configuration and source data, not as permission to invent or overwrite service rules.
+
+For each service:
+- Identify the correct service using the actual source fields, such as `IDLookUp` if applicable.
+- Identify the correct qualifying transactions or records.
+- Calculate the applicable fee according to the confirmed business rule.
+- Add the resulting amount to Cheque Revenue.
+
+Do not assume that every record is chargeable.
+
+## C. CliQ Revenue
+
+CliQ Revenue must be calculated using the official tariff table:
+
+`cliq DimFees`
+
+The calculation is based on:
+- The applicable transaction types.
+- The transaction value.
+- The applicable tariff range.
+- The configured fee-payer side.
+- The configured fee-payer direction.
+
+General formula:
+
+**CliQ Revenue = SUM(Applicable Transaction Count × Applicable Tariff Fee)**
+
+For every qualifying transaction:
+1. Identify whether it belongs to a chargeable CliQ transaction type.
+2. Apply the configured payer-side rule.
+3. Apply the configured direction rule.
+4. Identify the correct tariff range using the transaction value.
+5. Retrieve the corresponding fee from `cliq DimFees`.
+6. Sum all applicable fees.
+
+### Tariff rules
+
+The tariff table contains:
+
+| Range | Fee |
+|---|---:|
+| 1–100 | 0.20 JOD |
+| 101–200 | 0.21 JOD |
+| 201–300 | 0.22 JOD |
+| ... | ... |
+| 9901–10000 | 1.19 JOD |
+
+The actual `cliq DimFees` table is the source of truth. Do not recreate the tariff table manually.
+
+Important:
+- Parse `RangeOfValue` into numeric minimum and maximum values.
+- Use a consistent boundary rule that matches the actual tariff definition.
+- Test boundary values such as 1, 100, 101, 200, 201, and 10000.
+- Do not silently assign fees to values outside the tariff range.
+- Investigate decimal transaction values and confirm how they should be assigned to a tariff range.
+- Report transactions outside the tariff range separately for investigation.
+- Do not invent a fee for missing or invalid tariff values.
+
+### CliQ transaction categories
+
+Preserve the existing B2B, B2C, and C2B transaction classification logic.
+
+Where applicable, maintain separate calculations for:
+
+- B2B CliQ Revenue
+- B2C CliQ Revenue
+- C2B CliQ Revenue
+
+Do not change transaction-type matching, payer side, or direction rules without verifying the existing configuration and business requirements.
+
+## D. ECCU Revenue
+
+Calculate ECCU Revenue using the existing ECCU business logic and source data.
+
+At minimum, ensure that the confirmed Cheque Revenue calculation is included correctly.
+
+Do not assume an additional ECCU revenue component exists unless it is supported by the existing model, configuration, or source data.
+
+Verify whether any other ECCU revenue streams exist before including them.
+
+## E. Total Revenue
+
+**Total Revenue = ECCU Revenue + CliQ Revenue**
+
+Ensure:
+- Cheque Revenue is included in ECCU Revenue according to the existing business logic.
+- Additional Fees are already included in Cheque Revenue.
+- Additional Fees are not counted again separately.
+- Blank values are handled correctly.
+- Revenue is not duplicated because of relationships or filters.
+
+---
+
+# 4. Revenue KPIs
+
+The dashboard should include and correctly calculate the existing revenue KPIs.
+
+### Total Revenue
+Sum of ECCU Revenue and CliQ Revenue.
+
+### Total Revenue LY
+Total Revenue for the equivalent month in the previous year.
+
+### Total Revenue PM
+Total Revenue for the previous month.
+
+### Total Revenue MoM %
+
+**MoM % = ((Current Month Revenue - Previous Month Revenue) / Previous Month Revenue) × 100**
+
+### Total Revenue YoY %
+
+**YoY % = ((Current Month Revenue - Same Month Last Year Revenue) / Same Month Last Year Revenue) × 100**
+
+Important:
+- Use the existing `DimDate` table.
+- Preserve the existing date relationships and date-filtering behavior.
+- Ensure the calculations respond correctly to month, year, and other report filters.
+- Handle zero or blank comparison periods safely.
+- Do not display misleading percentages when the comparison value is zero or unavailable.
+
+---
+
+# 5. CliQ Transaction KPIs
+
+Preserve and verify the following KPIs if they exist in the current report or model:
+
+1. Total CliQ Transactions.
+2. Total CliQ Transaction Value.
+3. CliQ Fee-Charging Transactions.
+4. CliQ Fee-Charging Value.
+5. CliQ Revenue.
+6. CliQ Tariff Tiers.
+7. CliQ Transactions Outside Tariff.
+
+Definitions:
+
+- **Total Transactions:** Count of qualifying transactions.
+- **Total Transaction Value:** Sum of qualifying transaction values.
+- **Fee-Charging Transactions:** Count of transactions that satisfy the applicable fee-charging rules.
+- **Fee-Charging Value:** Sum of the values of those fee-charging transactions.
+- **Tariff Tiers:** Number or distribution of tariff levels represented in the qualifying transactions.
+- **Transactions Outside Tariff:** Transactions that cannot be assigned a valid tariff according to the official tariff table.
+
+Ensure that transaction counts and values use consistent filters.
+
+---
+
+# 6. Revenue Analysis and Breakdown
+
+Preserve and correctly implement the existing report breakdowns.
+
+### Revenue by Bank / mPSP
+- Show revenue by the actual bank or mPSP identifier.
+- Preserve the existing `Cfg_BankAlias` mapping.
+- Include the 9 additional CliQ mPSPs.
+- Do not drop unmapped entities silently.
+- Do not classify mPSPs as banks without evidence.
+
+### Revenue by Category
+- Use the existing `Dim_RevenueCategory` table.
+- Preserve all 8 existing categories.
+- Do not invent category names or replace the existing mapping.
+
+### Revenue Share %
+
+**Revenue Share % = (Category Revenue / Total Revenue) × 100**
+
+Use the correct denominator and ensure the percentage adds up appropriately under the intended filter context.
+
+### Revenue Trends
+Preserve the existing monthly revenue trends and ensure that:
+- Revenue is grouped by the correct date.
+- Date slicers work.
+- Monthly totals agree with the KPI cards.
+- ECCU and CliQ revenue can be compared where the existing design requires it.
+
+---
+
+# 7. Required Power BI Report Elements
+
+Inspect the existing report and restore all intended visuals and KPI cards.
+
+The report should retain its existing design and include the relevant elements already planned in the project, such as:
+
+- Total Revenue KPI.
+- ECCU Revenue KPI.
+- CliQ Revenue KPI.
+- Cheque Revenue KPI.
+- Total Revenue LY.
+- Total Revenue PM.
+- MoM %.
+- YoY %.
+- Revenue trend charts.
+- Revenue by bank/mPSP charts.
+- Revenue by category charts.
+- CliQ transaction analysis.
+- CliQ tariff analysis.
+- Revenue share analysis.
+
+Do not invent new visuals just to fill empty space. First inspect the existing report and determine why its original visuals or measures are missing or not working.
+
+---
+
+# 8. Critical Technical Requirements
+
+The current project has experienced missing KPI cards and charts that do not work.
+
+You must perform a full audit of the PBIP project before making further changes.
+
+Check:
+
+1. All report pages.
+2. All visual JSON files.
+3. All visual-to-measure references.
+4. All DAX measures.
+5. All table and column references.
+6. All relationships.
+7. All visual-level filters.
+8. All page-level filters.
+9. All report-level filters.
+10. All slicers and their interactions.
+11. Date table configuration.
+12. SQL Server data source configuration.
+13. Any invalid or unsupported visual properties.
+14. Any missing fields or renamed measures.
+
+Specifically:
+- Identify why KPI cards are missing.
+- Identify why charts are blank or not rendering.
+- Identify broken visual field references.
+- Identify measures that return BLANK unexpectedly.
+- Identify invalid or unsupported report JSON properties.
+- Check the earlier `syncGroup` warning and correct it only if necessary and in a schema-compatible way.
+- Preserve the original visual design.
+
+Do not assume that a structurally valid JSON file means that the dashboard works in Power BI Desktop.
+
+---
+
+# 9. Validation and Testing
+
+Before delivering the project, validate the calculations and visuals.
+
+### Financial validation
+- Successful cheque count × 0.30 JOD.
+- Additional Fees calculation.
+- Cheque Revenue = Additional Fees + Successful Cheques × 0.30 JOD.
+- CliQ tariff lookup.
+- CliQ revenue by B2B, B2C, and C2B where applicable.
+- ECCU Revenue.
+- Total Revenue.
+- Previous Month Revenue.
+- Same Month Last Year Revenue.
+- MoM %.
+- YoY %.
+- Revenue share percentages.
+
+### Tariff boundary tests
+At minimum, test:
+
+- 1
+- 100
+- 101
+- 200
+- 201
+- 300
+- 9900
+- 9901
+- 10000
+- Values below 1.
+- Values above 10000.
+- Decimal values, according to the confirmed business rule.
+
+### Report validation
+Confirm that:
+- All expected KPI cards appear.
+- All charts render correctly.
+- No visuals reference missing measures or columns.
+- Slicers work.
+- Date filters work.
+- Revenue totals agree across cards, tables, and charts.
+- There are no unexpected blank results.
+- There is no double counting.
+
+---
+
+# 10. Important Restrictions
+
+Do not:
+
+- Rebuild the dashboard from scratch.
+- Remove existing visuals to hide errors.
+- Replace the existing bank mapping.
+- Exclude the 9 additional CliQ mPSPs.
+- Replace `cliq DimFees` with a manually recreated tariff table.
+- Create unnecessary relationships.
+- Change the confirmed Cheque Revenue formula.
+- Count Additional Fees twice.
+- Invent missing business rules.
+- Claim that DAX calculations are verified if they have only been inspected or simulated in Python.
+- Claim that the dashboard works in Power BI Desktop unless it has actually been opened and tested there.
+
+If a business rule is unclear, document the uncertainty and ask for confirmation instead of guessing.
+
+---
+
+# 11. Deliverables
+
+I need:
+
+1. The complete corrected Power BI project in PBIP format.
+2. A ZIP file containing the complete project.
+3. All required report pages, visuals, measures, and model files.
+4. A clear README explaining how to open the project and connect it to SQL Server.
+5. A list of all modified DAX measures.
+6. A list of technical issues found and fixed.
+7. A list of business rules that still require confirmation.
+8. A validation report showing which calculations and visuals were actually tested.
+
+**Most important:** I will open the project in Power BI Desktop, connect it to my SQL Server database, and refresh the data myself. Therefore, deliver a complete working project structure, not just isolated DAX formulas or JSON files.
+
+Do not tell me that the project is complete if you have only inspected the files or tested the logic in Python. Clearly distinguish between structural checks, simulated tests, and actual Power BI Desktop validation.

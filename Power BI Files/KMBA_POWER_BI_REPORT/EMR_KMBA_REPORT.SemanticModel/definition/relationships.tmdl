@@ -1,0 +1,57 @@
+relationship 8e0f9452-07fa-40b2-b25a-522bf41ba7f5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.FullDate
+	toColumn: LocalDateTable_2658c7f4-df9c-4fb5-809a-dbd4f42c90cd.Date
+
+relationship c71e036a-9825-47af-99e5-d038a1a15992
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.WeekStartDate
+	toColumn: LocalDateTable_f0d770c6-32f4-4361-8f42-bf11a70de8d0.Date
+
+relationship b6b3b221-9dde-4880-ac8c-1369d6cff0fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.WeekEndDate
+	toColumn: LocalDateTable_32fe5e39-a115-4bb4-a5b8-f9253127b913.Date
+
+relationship 80f612d2-f51d-412f-bcba-39e9fa23c73e
+	fromColumn: FactTransactions.TransactionTypeID
+	toColumn: TransactionType.TransactionTypeID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 39f03210-c81f-47a7-8e24-778b45c485b3
+	fromColumn: FactTransactions.ParticipantID
+	toColumn: 'cliq DimParticipants'.ParticipantID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6e97eeec-eb17-4151-864a-fb3e6ab01508
+	fromColumn: FactTransactions.DateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 862b4258-bfbe-4149-9ff8-b6616986b428
+	fromColumn: FactTransactions.DirectionID
+	toColumn: DimDirection.DirectionID
+
+	annotation PBI_IsFromSource = FS
+
+relationship e03249a6-5904-4f1d-8e8f-2fb791b7766e
+	fromColumn: 'eccu FactTable'.DateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 11256a9f-735a-41bb-a226-5dd1c31e9eab
+	fromColumn: 'eccu FactTable'.BankID
+	toColumn: 'eccu DimBanks'.BankID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8ff08a7f-5152-453e-a572-2a22318f372e
+	fromColumn: 'eccu FactTable'.IDLookup
+	toColumn: 'eccu DimLookup'.ID
+
+	annotation PBI_IsFromSource = FS
+
